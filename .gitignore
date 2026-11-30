@@ -1,0 +1,26 @@
+# Local Python environments
+.venv/
+.venv-*/
+venv/
+
+# Python and Jupyter-generated files
+__pycache__/
+*.py[cod]
+.ipynb_checkpoints/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Local settings and secrets
+.vscode/
+.env
+.env.*
+!.env.example
+
+# Generated data (keep the folder in Git)
+Data/Processed/*
+!Data/Processed/.gitkeep
+
+# Operating system files
+.DS_Store
+Thumbs.db
