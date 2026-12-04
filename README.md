@@ -11,8 +11,8 @@ This is an end-to-end machine learning project that uses customer data and six m
 4. In VS Code, select the Python interpreter in `.venv` as the notebook kernel.
 5. Keep `Train.csv` and `Test.csv` in `Data/Raw`.
 6. Run `Notebooks/01_data_exploration.ipynb` for EDA, then `Notebooks/02_validation_preprocessing.ipynb` for the development split and preprocessing setup.
-7. Run `Notebooks/03_model_comparison.ipynb` to compare candidates using development data only.
-8. Run `Notebooks/04_final_validation.ipynb` to select the threshold on development data and evaluate only gradient boosting on the final holdout.
+7. Run `Notebooks/03_model_comparison.ipynb` to compare candidates on development-only Log Loss and ROC-AUC.
+8. Run `Notebooks/04_final_validation.ipynb` to evaluate only gradient boosting on the final holdout using the challenge metrics; the development-only threshold is supplementary.
 9. Run `Notebooks/05_interpretation_and_predictions.ipynb` to explain the selected model and create local Test predictions.
 
 `Data/Processed` is reserved for generated data. Local environments, notebook checkpoints, secrets, and generated processed files are excluded by `.gitignore`.
@@ -23,10 +23,10 @@ Run `Notebooks/Final_Project_Notebook.ipynb` for the complete project in one str
 
 ## Result
 
-Gradient boosting was selected from development-only comparisons. At the fixed 0.239 threshold, the final 8,000-row holdout gave 0.590 average precision, 0.504 precision, and 0.606 recall. The final notebook explains the main input fields and records the segment differences and limitations.
+The challenge evaluates predicted probabilities using Log Loss (60%) and ROC-AUC (40%). Gradient boosting had the lowest development-fold Log Loss (0.295) and highest ROC-AUC (0.871) among the models compared. On the reserved 8,000-row final holdout, it achieved 0.302 Log Loss and 0.862 ROC-AUC. The same model led on both metrics, so the missing details of the weighted-score transformation do not affect model selection here.
 
-The final model writes `Data/Processed/test_predictions.csv` with ID, predicted class, and stress probability for all 30,000 Test rows. The project brief does not prescribe a CSV layout. This generated file is ignored by Git; teammates can recreate it by running the final notebook or notebook 05.
+The final model writes `Data/Processed/test_predictions.csv` with ID and the predicted stress probability in `liquidity_stress_next_30d` for all 30,000 Test rows. The generated file is ignored by Git. The supplied challenge excerpt does not show an official submission template, so confirm its required columns before uploading.
 
-## Recommendations and limits
+## Interpretation and limits
 
-The development-only F1 threshold choice is the optimisation step. We did not run a separate hyperparameter search or change model settings after the final holdout. Before any operational use, agree on the cost of missed stress cases versus false alerts and check performance on new labelled data. Monitor segment differences, especially MVC recall (0.544) and HVC precision (0.404). Repeated profile combinations are not confirmed customer IDs, and Test performance is unknown without labels.
+Balance and deposit fields are useful predictive signals but do not establish causes of stress. An optional development-selected threshold helps describe false alerts and missed cases; it does not affect Log Loss, ROC-AUC, or the Test probability file. Repeated profile combinations are not confirmed customer IDs, and Test performance is unknown without labels.
